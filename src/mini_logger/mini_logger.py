@@ -47,8 +47,6 @@ class MultiArgLogger(logging.Logger):
     def critical(self, *args, **kwargs):
         self._log_with_args(logging.CRITICAL, *args, **kwargs)
 
-
-
     def exception(self, *args, **kwargs):
         kwargs.setdefault('exc_info', True)
         self._log_with_args(logging.ERROR, *args, **kwargs)
@@ -56,6 +54,19 @@ class MultiArgLogger(logging.Logger):
 
 
 ### FUNCTIONS
+def getMiniLogger(
+    name      : str,
+    log_level : tp.Optional[tp.Union[int, str]] = None,
+    log_time  : tp.Optional[bool] = None,
+) -> MultiArgLogger:
+    return getLogger(
+        name      = name,
+        log_level = log_level,
+        log_time  = log_time,
+    )
+
+
+
 def getLogger(
     name      : str,
     log_level : tp.Optional[tp.Union[int, str]] = None,

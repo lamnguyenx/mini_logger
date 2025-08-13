@@ -1,25 +1,28 @@
 # mini_logger
 
-An easy way to run bash commands
+A simple logging utility with multi-argument support
 
 ## Installation
 
-You can install mini_logger using pip:
+You can install py_mini_logger using pip:
 
 ```bash
-pip install mini_logger
+pip install py_mini_logger
 ```
 
 ## Usage
 
 ```python
-from mini_logger import mini_logger
-mini_logger('ls -ltr')
+from mini_logger import getLogger
+
+logger = getLogger('my_app')
+logger.info('This is an info message')
+logger.error('Error occurred:', some_variable)
 ```
 
 ## Contribution
 
-If you have any suggestions, improvements, or issues regarding Booleanify, feel free to open an issue or submit a pull request on GitHub.
+If you have any suggestions, improvements, or issues regarding mini_logger, feel free to open an issue or submit a pull request on GitHub.
 
 ## License
 
